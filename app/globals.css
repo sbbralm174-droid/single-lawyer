@@ -1,0 +1,84 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 23 37 84;
+    --color-primary-light: 30 58 138;
+    --color-accent: 180 83 9;
+    --color-background: 249 250 251;
+    --color-surface: 255 255 255;
+    --color-text: 15 23 42;
+    --color-text-light: 100 116 139;
+  }
+
+  .dark {
+    --color-primary: 15 23 42;
+    --color-primary-light: 30 41 59;
+    --color-accent: 180 83 9;
+    --color-background: 2 6 23;
+    --color-surface: 15 23 42;
+    --color-text: 226 232 240;
+    --color-text-light: 148 163 184;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl lg:text-4xl font-semibold;
+  }
+
+  p {
+    @apply text-base md:text-lg leading-relaxed;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply bg-accent hover:bg-accent/90 text-white font-semibold py-3 px-8 rounded-lg 
+           transition-all duration-300 transform hover:scale-105 shadow-lg 
+           hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-accent 
+           focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+  }
+
+  .btn-secondary {
+    @apply bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-8 
+           rounded-lg transition-all duration-300 border border-accent/20 
+           hover:border-accent shadow-md hover:shadow-lg;
+  }
+
+  .card {
+    @apply bg-surface dark:bg-surface/95 rounded-xl shadow-lg hover:shadow-xl 
+           transition-all duration-300 p-6 border border-gray-200 dark:border-gray-800;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-accent/70 bg-clip-text text-transparent;
+  }
+}
